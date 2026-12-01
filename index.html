@@ -6,27 +6,57 @@
 <title>BRAID poster: animated figures</title>
 <style>
   body { margin: 0; background: #1a2869; color: #ffffff; font-family: Arial, Helvetica, sans-serif; }
-  header { padding: 16px 20px 8px; }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 0 8px; box-sizing: border-box; }
+  header { padding: 16px 0 8px; }
   h1 { font-size: 20px; margin: 0 0 4px; }
-  p { font-size: 14px; margin: 0; color: #dfe3f0; }
-  main { display: flex; justify-content: center; padding: 8px 8px 24px; }
-  video { width: 100%; max-width: 900px; height: auto; border-radius: 12px; background: #f4f6fa; }
-  footer { text-align: center; font-size: 13px; color: #dfe3f0; padding: 0 16px 24px; }
+  header p { font-size: 14px; margin: 0; color: #dfe3f0; }
+  main { padding: 8px 0 20px; }
+  video { width: 100%; height: auto; border-radius: 12px; background: #f4f6fa; display: block; }
   a { color: #fbb034; }
+  .btn { display: inline-block; padding: 10px 16px; border-radius: 999px; font-weight: bold; font-size: 15px; text-decoration: none; text-align: center; }
+  .btn-li { background: #0a66c2; color: #ffffff; }
+  .btn-mail { background: #1a2869; color: #ffffff; }
+  .card { background: #ffffff; color: #1a2869; border-radius: 14px; padding: 18px; margin-bottom: 28px; display: flex; gap: 18px; align-items: center; }
+  .card .who { flex: 1 1 auto; }
+  .card h2 { margin: 0 0 4px; font-size: 22px; }
+  .card .role { color: #444444; font-size: 15px; line-height: 1.4; }
+  .card .actions { margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .card .qr { text-align: center; }
+  .card .qr img { width: 130px; height: auto; display: block; }
+  .card .qr span { font-size: 12px; color: #666666; }
+  /* Phone: stacked contact panel */
+  @media (max-width: 600px) {
+    .card { flex-direction: column; text-align: center; border-top: 8px solid #e9121b; }
+    .card .who { display: contents; }
+    .card h2 { order: 1; } .card .role { order: 2; }
+    .card .qr { order: 3; } .card .qr img { width: 170px; margin: 0 auto; }
+    .card .actions { order: 4; flex-direction: column; width: 100%; margin-top: 0; }
+    .card .btn { display: block; }
+  }
 </style>
 </head>
 <body>
-<header>
-  <h1>Laying the Data Foundations for Machine Learning in Battery Cell Manufacturing</h1>
-  <p>Weaving the data thread from powder to cell. Pinch to zoom into the animated figures.</p>
-</header>
-<main>
-  <video src="poster-animation.mp4" autoplay muted loop playsinline controls preload="auto">
-    Your browser can't play this video. <a href="poster-animation.mp4">Download it here</a>.
-  </video>
-</main>
-<footer>
-  Andrew Lawson · Battery Materials and Cells Group · WMG, University of Warwick
-</footer>
+<div class="wrap">
+  <header>
+    <h1>Laying the Data Foundations for Machine Learning in Battery Cell Manufacturing</h1>
+    <p>Weaving the data thread from powder to cell. Pinch to zoom into the animated figures.</p>
+  </header>
+  <main>
+    <video src="poster-animation.mp4" autoplay muted loop playsinline controls preload="auto">
+      Your browser can't play this video. <a href="poster-animation.mp4">Download it here</a>.
+    </video>
+  </main>
+  <section class="card">
+    <div class="who">
+      <h2>Andrew Lawson</h2>
+      <div class="role">Graduate Project Engineer<br>Battery Materials and Cells Group<br>WMG, University of Warwick</div>
+      <div class="actions">
+        <a class="btn btn-li" href="https://www.linkedin.com/in/andrew-j-l-lawson/">Connect on LinkedIn</a>
+        <a class="btn btn-mail" href="mailto:Andrew.Lawson@warwick.ac.uk">Andrew.Lawson@warwick.ac.uk</a>
+      </div>
+    </div>
+    <div class="qr"><img src="linkedin-qr.png" alt="QR code for Andrew Lawson's LinkedIn profile"><span>LinkedIn profile</span></div>
+  </section>
+</div>
 </body>
 </html>
