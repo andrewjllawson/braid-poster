@@ -16,7 +16,13 @@
   .btn { display: inline-block; padding: 10px 16px; border-radius: 999px; font-weight: bold; font-size: 15px; text-decoration: none; text-align: center; }
   .btn-li { background: #0a66c2; color: #ffffff; }
   .btn-mail { background: #1a2869; color: #ffffff; }
-  .card { background: #ffffff; color: #1a2869; border-radius: 14px; padding: 18px; margin-bottom: 28px; display: flex; gap: 18px; align-items: center; }
+  .closeups { margin: 0 0 24px; }
+  .closeups h2 { font-size: 18px; margin: 4px 0 10px; }
+  .clip { background: #ffffff; color: #1a2869; border-radius: 12px; padding: 12px; margin-bottom: 14px; }
+  .clip h3 { margin: 0 0 4px; font-size: 17px; }
+  .clip p { color: #444444; font-size: 14px; margin: 0 0 10px; }
+  .clip video { border-radius: 8px; }
+  .card { background: #ffffff; color: #1a2869; border-radius: 14px; padding: 18px; margin: 8px 0 4px; display: flex; gap: 18px; align-items: center; }
   .card .who { flex: 1 1 auto; }
   .card h2 { margin: 0 0 4px; font-size: 22px; }
   .card .role { color: #444444; font-size: 15px; line-height: 1.4; }
@@ -24,14 +30,22 @@
   .card .qr { text-align: center; }
   .card .qr img { width: 130px; height: auto; display: block; }
   .card .qr span { font-size: 12px; color: #666666; }
-  /* Phone: stacked contact panel */
+  .mail-short { display: none; }
+  @media (max-width: 600px) { .mail-full { display: none; } .mail-short { display: inline; } }
+  /* Phone: slim one-row contact bar, no QR */
   @media (max-width: 600px) {
-    .card { flex-direction: column; text-align: center; border-top: 8px solid #e9121b; }
-    .card .who { display: contents; }
-    .card h2 { order: 1; } .card .role { order: 2; }
-    .card .qr { order: 3; } .card .qr img { width: 170px; margin: 0 auto; }
-    .card .actions { order: 4; flex-direction: column; width: 100%; margin-top: 0; }
-    .card .btn { display: block; }
+    .card { flex-direction: row; align-items: center; text-align: left; padding: 8px 10px; gap: 8px; border-top: 0; border-left: 5px solid #e9121b; border-radius: 10px; margin: 6px 0 2px; }
+    .card .who { display: flex; align-items: center; gap: 8px; width: 100%; }
+    .card .who > div:not(.actions), .card h2, .card .role { min-width: 0; }
+    .card h2 { font-size: 15px; margin: 0; white-space: nowrap; }
+    .card .role { font-size: 11px; line-height: 1.25; color: #555555; }
+    .card .role .r2 { display: none; }
+    .card .role .r1::after { content: ' · WMG'; }
+    .card .role .r3 { display: none; }
+    .card .role > br { display: none; }
+    .card .qr { display: none; }
+    .card .actions { margin: 0 0 0 auto; flex-wrap: nowrap; gap: 6px; }
+    .card .btn { padding: 7px 10px; font-size: 12px; white-space: nowrap; }
   }
 </style>
 </head>
@@ -41,21 +55,34 @@
     <h1>Laying the Data Foundations for Machine Learning in Battery Cell Manufacturing</h1>
     <p>Weaving the data thread from powder to cell. Pinch to zoom into the animated figures.</p>
   </header>
+  <section class="card">
+    <div class="who">
+      <div class="id"><h2>Andrew Lawson</h2>
+      <div class="role"><span class="r1">Graduate Project Engineer</span><br><span class="r2">Battery Materials and Cells Group<br></span><span class="r3">WMG, University of Warwick</span></div></div>
+      <div class="actions">
+        <a class="btn btn-li" href="https://www.linkedin.com/in/andrew-j-l-lawson/"><span class="mail-full">Connect on LinkedIn</span><span class="mail-short">LinkedIn</span></a>
+        <a class="btn btn-mail" href="mailto:Andrew.Lawson@warwick.ac.uk"><span class="mail-full">Andrew.Lawson@warwick.ac.uk</span><span class="mail-short">Email</span></a>
+      </div>
+    </div>
+    <div class="qr"><img src="linkedin-qr.png" alt="QR code for Andrew Lawson's LinkedIn profile"><span>LinkedIn profile</span></div>
+  </section>
   <main>
     <video src="poster-animation.mp4" autoplay muted loop playsinline controls preload="auto">
       Your browser can't play this video. <a href="poster-animation.mp4">Download it here</a>.
     </video>
   </main>
-  <section class="card">
-    <div class="who">
-      <h2>Andrew Lawson</h2>
-      <div class="role">Graduate Project Engineer<br>Battery Materials and Cells Group<br>WMG, University of Warwick</div>
-      <div class="actions">
-        <a class="btn btn-li" href="https://www.linkedin.com/in/andrew-j-l-lawson/">Connect on LinkedIn</a>
-        <a class="btn btn-mail" href="mailto:Andrew.Lawson@warwick.ac.uk">Andrew.Lawson@warwick.ac.uk</a>
-      </div>
+  <section class="closeups">
+    <h2>Close-ups of the animated figures</h2>
+    <div class="clip">
+      <h3>Figure 2: BRAID links every step by ID</h3>
+      <p>Each step lights up in turn, then the linked records become one training row per cell.</p>
+      <video src="BRAID_AR_lineage.mp4" autoplay muted loop playsinline controls preload="auto"></video>
     </div>
-    <div class="qr"><img src="linkedin-qr.png" alt="QR code for Andrew Lawson's LinkedIn profile"><span>LinkedIn profile</span></div>
+    <div class="clip">
+      <h3>Figure 4: Coating quality control</h3>
+      <p>Thickness scans build up traverse by traverse; thin edges are flagged and logged to the coating ID in BRAID.</p>
+      <video src="BRAID_AR_coating.mp4" autoplay muted loop playsinline controls preload="auto"></video>
+    </div>
   </section>
 </div>
 </body>
